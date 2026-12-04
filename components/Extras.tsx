@@ -42,11 +42,6 @@ export function KahootSection() {
             </div>
             <SoonButton href={LINKS.kahoot} label="Entrar no Kahoot" dark />
           </div>
-          <div className="kahoot-art" aria-hidden="true">
-            <Shape name="pic-seta" fill="dark" className="k1" />
-            <Shape name="abs-quarto-circulo" fill="glass-left" className="k2" gscale={1.2} gx={0.2} />
-            <Shape name="pic-mais" fill="white" className="k3" />
-          </div>
         </div>
       </div>
     </section>

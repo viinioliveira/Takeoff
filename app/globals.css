@@ -399,7 +399,7 @@ body.editing .add-line { display: flex; align-items: center; min-height: 44px; }
 
 /* ================= KAHOOT ================= */
 .kahoot { position: relative; padding: 72px 0 32px; }
-.kahoot-card { position: relative; border-radius: 40px; background: var(--solid); color: #1a0f08; box-shadow: var(--shadow-o); overflow: hidden; display: grid; grid-template-columns: 1.3fr 1fr; }
+.kahoot-card { position: relative; max-width: 1080px; margin-inline: auto; border-radius: 40px; background: var(--solid); color: #1a0f08; box-shadow: var(--shadow-o); overflow: hidden; }
 .kahoot-copy { position: relative; z-index: 1; padding: 56px; }
 .kahoot .eyebrow { color: #1a0f08; }
 .kahoot .eyebrow::before { background: #1a0f08; }
@@ -409,11 +409,6 @@ body.editing .add-line { display: flex; align-items: center; min-height: 44px; }
 .kahoot-times { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
 .kahoot-times span { display: flex; flex-direction: column; padding: 12px 18px; border-radius: 18px; background: rgba(255,255,255,.18); border: 1px solid rgba(26,15,8,.18); font-weight: 500; font-size: 22px; letter-spacing: -.01em; }
 .kahoot-times small { margin-bottom: 4px; font-size: 10px; font-weight: 400; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
-.kahoot-art { position: relative; min-height: 360px; }
-.kahoot-art .sh { position: absolute; }
-.kahoot-art .k1 { width: 44%; right: 12%; top: 12%; }
-.kahoot-art .k2 { width: 54%; left: 2%; bottom: -8%; }
-.kahoot-art .k3 { width: 15%; right: 8%; bottom: 14%; }
 
 /* botão de link (em breve / ativo) */
 .soon-btn { margin-top: 32px; display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); background: rgba(255,255,255,.5); border: 1.5px dashed rgba(26,20,17,.3); cursor: default; }
@@ -457,9 +452,7 @@ body.editing .add-line { display: flex; align-items: center; min-height: 44px; }
   .nav a { padding: 8px 12px; font-size: 13px; }
   .filters .edit-toggle { margin-left: 0; }
   .add-line { padding-left: 90px; }
-  .kahoot-card { grid-template-columns: 1fr; }
-  .kahoot-art { min-height: 220px; }
-  .photos-head { grid-template-columns: 1fr; }
+    .photos-head { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   :root { --shell: calc(100% - 32px); --radius: 22px; }
@@ -475,11 +468,7 @@ body.editing .add-line { display: flex; align-items: center; min-height: 44px; }
   .kahoot-card { border-radius: 28px; }
   .kahoot-copy { padding: 32px 24px; }
   .kahoot-times span { font-size: 18px; padding: 10px 14px; }
-  .kahoot-art { min-height: 210px; }
-  .kahoot-art .k1 { width: 30%; right: 9%; top: 4%; }
-  .kahoot-art .k2 { width: 50%; left: -2%; bottom: -16%; }
-  .kahoot-art .k3 { width: 12%; right: 46%; top: 22%; }
-  .photo-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 120px; gap: 10px; margin-top: 28px; }
+          .photo-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 120px; gap: 10px; margin-top: 28px; }
   .photo-tile, .photo-soon { border-radius: 18px; }
   .slot { grid-template-columns: 58px 24px 1fr; }
   .slot-time { padding-top: 16px; }

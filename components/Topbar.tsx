@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 const LINKS = [
   { href: "#inicio", label: "Início" },
   { href: "#programacao", label: "Programação" },
+  { href: "#kahoot", label: "Kahoot" },
+  { href: "#fotos", label: "Fotos" },
   { href: "#parceiros", label: "Parceiros" },
   { href: "#local", label: "Local" }
 ];
@@ -42,7 +44,7 @@ export default function Topbar() {
           </a>
           <nav className="nav" aria-label="Seções">
             {LINKS.map((l, i) => (
-              <a key={l.href} href={l.href} className={i === active ? "active" : undefined}>{l.label}</a>
+              <a key={l.href} href={l.href} className={[i === 0 ? "home" : "", i === active ? "active" : ""].join(" ").trim() || undefined}>{l.label}</a>
             ))}
             <a className="cta" href="#programacao">Ver programação</a>
           </nav>

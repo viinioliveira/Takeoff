@@ -397,6 +397,48 @@ body.editing .add-line { display: flex; align-items: center; min-height: 44px; }
   .status-chip.live i, .now .k i, .hero-off-row .mini-sphere { animation: none; }
 }
 
+/* ================= KAHOOT ================= */
+.kahoot { position: relative; padding: 72px 0 32px; }
+.kahoot-card { position: relative; border-radius: 40px; background: var(--solid); color: #1a0f08; box-shadow: var(--shadow-o); overflow: hidden; display: grid; grid-template-columns: 1.3fr 1fr; }
+.kahoot-copy { position: relative; z-index: 1; padding: 56px; }
+.kahoot .eyebrow { color: #1a0f08; }
+.kahoot .eyebrow::before { background: #1a0f08; }
+.kahoot .h-lg { margin-top: 18px; }
+.kahoot .h-lg b { color: #fff; }
+.kahoot .lead { margin-top: 16px; max-width: 46ch; color: rgba(26,15,8,.78); }
+.kahoot-times { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+.kahoot-times span { display: flex; flex-direction: column; padding: 12px 18px; border-radius: 18px; background: rgba(255,255,255,.18); border: 1px solid rgba(26,15,8,.18); font-weight: 500; font-size: 22px; letter-spacing: -.01em; }
+.kahoot-times small { margin-bottom: 4px; font-size: 10px; font-weight: 400; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
+.kahoot-art { position: relative; min-height: 360px; }
+.kahoot-art .sh { position: absolute; }
+.kahoot-art .k1 { width: 44%; right: 12%; top: 12%; }
+.kahoot-art .k2 { width: 54%; left: 2%; bottom: -8%; }
+.kahoot-art .k3 { width: 15%; right: 8%; bottom: 14%; }
+
+/* botão de link (em breve / ativo) */
+.soon-btn { margin-top: 32px; display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); background: rgba(255,255,255,.5); border: 1.5px dashed rgba(26,20,17,.3); cursor: default; }
+.soon-btn i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .6; }
+.soon-btn.dark { color: #1a0f08; background: rgba(255,255,255,.16); border-color: rgba(26,15,8,.4); }
+.soon-btn.is-on { cursor: pointer; color: #fff; background: var(--text); border: 1.5px solid var(--text); transition: background .2s, color .2s; }
+.soon-btn.is-on:hover { color: var(--text); background: #fff; }
+
+/* ================= FOTOS ================= */
+.photos { position: relative; padding: 72px 0 80px; }
+.photos-head { display: grid; grid-template-columns: 1fr minmax(0, 40ch); align-items: end; gap: 24px; }
+.photos-head .h-lg { margin-top: 18px; }
+.photo-grid { position: relative; margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 190px; gap: 14px; }
+.photo-tile { position: relative; display: grid; place-items: center; overflow: hidden; border-radius: 24px; background: var(--card-2); border: 1px solid rgba(26,20,17,.07); }
+.photo-tile .sh { width: 40%; }
+.photo-tile.t-wide { grid-column: span 2; grid-row: span 2; }
+.photo-tile.t-wide .sh { width: 78%; }
+.photo-tile.t-tall { grid-row: span 2; }
+.photo-tile.t-tall .sh { width: 58%; }
+.photo-soon { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 24px; background: linear-gradient(180deg, rgba(245,240,235,.25), rgba(245,240,235,.6)); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.photo-soon .soon-btn { margin-top: 0; }
+.soon-chip { display: inline-flex; align-items: center; gap: 12px; padding: 16px 28px; border-radius: 999px; background: var(--text); color: #fff; font-size: 14px; letter-spacing: .24em; text-transform: uppercase; box-shadow: 0 24px 60px rgba(26,20,17,.22); }
+.soon-chip i { width: 9px; height: 9px; border-radius: 50%; background: var(--orange); animation: pulse 2s infinite; }
+@media (prefers-reduced-motion: reduce) { .soon-chip i { animation: none; } }
+
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: 1fr; }
   .hero-grid { position: static; }
@@ -415,6 +457,9 @@ body.editing .add-line { display: flex; align-items: center; min-height: 44px; }
   .nav a { padding: 8px 12px; font-size: 13px; }
   .filters .edit-toggle { margin-left: 0; }
   .add-line { padding-left: 90px; }
+  .kahoot-card { grid-template-columns: 1fr; }
+  .kahoot-art { min-height: 220px; }
+  .photos-head { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   :root { --shell: calc(100% - 32px); --radius: 22px; }
@@ -425,7 +470,17 @@ body.editing .add-line { display: flex; align-items: center; min-height: 44px; }
   .nav { gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
   .nav::-webkit-scrollbar { display: none; }
   .nav a { padding: 7px 10px; font-size: 13px; white-space: nowrap; }
-  .nav a.cta { display: none; }
+  .nav a.cta, .nav a.home { display: none; }
+  .kahoot { padding-top: 56px; }
+  .kahoot-card { border-radius: 28px; }
+  .kahoot-copy { padding: 32px 24px; }
+  .kahoot-times span { font-size: 18px; padding: 10px 14px; }
+  .kahoot-art { min-height: 210px; }
+  .kahoot-art .k1 { width: 30%; right: 9%; top: 4%; }
+  .kahoot-art .k2 { width: 50%; left: -2%; bottom: -16%; }
+  .kahoot-art .k3 { width: 12%; right: 46%; top: 22%; }
+  .photo-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 120px; gap: 10px; margin-top: 28px; }
+  .photo-tile, .photo-soon { border-radius: 18px; }
   .slot { grid-template-columns: 58px 24px 1fr; }
   .slot-time { padding-top: 16px; }
   .slot-time b { font-size: 15px; }

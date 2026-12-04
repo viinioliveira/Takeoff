@@ -127,3 +127,11 @@ export function eventBounds() {
 export function eventDateAt(h: number, m: number) {
   return new Date(EVENT.year, EVENT.month - 1, EVENT.day, h, m, 0, 0);
 }
+
+/* ---------- links que chegam depois ----------
+   Deixe "" enquanto não houver link: a página mostra "Em breve".
+   Quando tiver, cole a URL aqui e o botão passa a funcionar. */
+export const LINKS = {
+  kahoot: "",
+  fotos: ""
+};

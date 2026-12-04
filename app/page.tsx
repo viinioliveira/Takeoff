@@ -5,6 +5,7 @@ import Countdown from "@/components/Countdown";
 import Agenda, { StatusChip } from "@/components/Agenda";
 import { CoffeeClock, NowWidget } from "@/components/LiveWidgets";
 import { EventClockProvider } from "@/components/EventClock";
+import { KahootSection, PhotosSection } from "@/components/Extras";
 
 const d = (v: string) => ({ "--d": v }) as CSSProperties;
 
@@ -71,6 +72,9 @@ export default function Home() {
             <Agenda />
           </div>
         </section>
+
+        <KahootSection />
+        <PhotosSection />
 
         {/* ================= PARCEIROS ================= */}
         <section className="partners" id="parceiros">

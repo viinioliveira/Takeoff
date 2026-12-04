@@ -365,6 +365,9 @@ body.editing .add-line { display: flex; align-items: center; min-height: 44px; }
 .hud .line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), rgba(26,20,17,.03)); }
 .hud b { color: var(--text); font-weight: 400; }
 .hud .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 12px var(--orange); display: inline-block; margin-right: 10px; vertical-align: middle; }
+.hud-ig { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.6); color: var(--orange-t); text-transform: none; letter-spacing: .04em; font-size: 13px; transition: background .2s, color .2s; }
+.hud-ig b { color: inherit; font-weight: 500; }
+.hud-ig:hover { background: var(--orange); color: #1a0f08; border-color: var(--orange); }
 
 /* ---------- widget "agora" ---------- */
 .now { position: fixed; right: 20px; bottom: 20px; z-index: 70; width: min(340px, calc(100% - 40px)); padding: 18px 20px 18px 22px; border-radius: 22px; background: rgba(255,255,255,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
@@ -464,6 +467,9 @@ body.editing .add-line { display: flex; align-items: center; min-height: 44px; }
   .nav::-webkit-scrollbar { display: none; }
   .nav a { padding: 7px 10px; font-size: 13px; white-space: nowrap; }
   .nav a.cta, .nav a.home { display: none; }
+  .hud { flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+  .hud .line { display: none; }
+  .hud-ig { order: -1; width: 100%; justify-content: center; padding: 12px 14px; }
   .kahoot { padding-top: 56px; }
   .kahoot-card { border-radius: 28px; }
   .kahoot-copy { padding: 32px 24px; }

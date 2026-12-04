@@ -45,7 +45,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="hero-tags reveal" style={d(".18s")}><b>[People]</b> [Culture] [AI]</div>
-              <p className="pitch reveal" style={d(".28s")}>Inteligência que transforma experiências.<span>Como IA, dados e pessoas estão construindo o futuro do CX.</span></p>
+              <p className="pitch reveal" style={d(".28s")}>Inteligência que transforma experiências.<span>Como IA, dados e pessoas estão construindo o futuro de CX.</span></p>
               <div className="save reveal" style={d(".38s")}>
                 <div className="date">09<i>.</i>12<i>.</i>26</div>
                 <div className="sep"></div>
@@ -110,6 +110,7 @@ export default function Home() {
                   <div><span>Experience</span>19h às 23h</div>
                   <div><span>Local</span><a href="https://lpeventos.grupoporcao.com.br/" target="_blank" rel="noopener noreferrer">Espaço Meet</a></div>
                   <div><span>Estacionamento</span>Privado, pago à parte</div>
+                  <div><span>Instagram</span><a href="https://www.instagram.com/takeoff.cx/" target="_blank" rel="noopener noreferrer">@takeoff.cx</a></div>
                 </div>
               </div>
               <div className="venue-art" aria-hidden="true"><img src="/images/glass-bottom.webp" alt="" /></div>
@@ -118,7 +119,13 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="hud"><span><span className="dot"></span><b>Inter</b></span><div className="line"></div><span>Take off CX &nbsp;·&nbsp; <b>Customer Experience</b></span></footer>
+      <footer className="hud">
+        <span><span className="dot"></span><b>Inter</b></span><div className="line"></div><span>Take off CX &nbsp;·&nbsp; <b>Customer Experience</b></span>
+        <a className="hud-ig" href="https://www.instagram.com/takeoff.cx/" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Take off CX">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" /></svg>
+          <b>@takeoff.cx</b>
+        </a>
+      </footer>
       <NowWidget />
       <CoffeeClock />
     </EventClockProvider>

@@ -121,8 +121,9 @@ export default function Home() {
 
       <footer className="hud">
         <span><span className="dot"></span><b>Inter</b></span><div className="line"></div><span>Take off CX &nbsp;·&nbsp; <b>Customer Experience</b></span>
-        <a className="hud-ig" href="https://www.instagram.com/takeoff.cx/" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Take off CX">
+        <a className="hud-ig" href="https://www.instagram.com/takeoff.cx/" target="_blank" rel="noopener noreferrer" >
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" /></svg>
+          <span>Acesse o Instagram oficial do evento</span>
           <b>@takeoff.cx</b>
         </a>
       </footer>

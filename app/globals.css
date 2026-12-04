@@ -107,7 +107,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero-take, .hero-off { font-weight: 600; font-size: clamp(52px, 8.4vw, 108px); line-height: .82; letter-spacing: -.045em; text-transform: uppercase; color: var(--text); }
 .hero-makers { color: var(--orange); font-weight: 500; font-size: clamp(13px, 1.55vw, 22px); line-height: 1.08; letter-spacing: .04em; text-transform: uppercase; padding-top: 6px; }
 .hero-off-row { display: flex; align-items: center; gap: 14px; }
-.hero-off-row .mini-sphere { width: clamp(52px, 8vw, 92px); height: auto; mix-blend-mode: multiply; display: block; }
+.hero-off-row .mini-sphere { width: clamp(52px, 8vw, 92px); height: auto; mix-blend-mode: multiply; display: block; filter: saturate(1.35) brightness(.78) contrast(1.25); }
 .hero-tags { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: clamp(13px, 1.3vw, 16px); letter-spacing: .16em; text-transform: uppercase; color: var(--text); font-weight: 500; }
 .hero-tags b { font-weight: 500; border-bottom: 2px solid var(--text); padding-bottom: 2px; }
 .hero .pitch { margin-top: 22px; font-weight: 300; font-size: clamp(18px, 2vw, 24px); line-height: 1.35; max-width: 34ch; }
@@ -394,7 +394,7 @@ body.editing .add-line { display: flex; align-items: center; min-height: 44px; }
   .slots { grid-template-columns: 1fr; }
   .lead-grid, .extras-grid { grid-template-columns: 1fr; }
   .sheet-kpis { grid-template-columns: 1fr 1fr; }
-  .nav { flex-wrap: wrap; justify-content: flex-end; }
+  .nav { flex-wrap: nowrap; justify-content: flex-end; }
   .nav a { padding: 8px 12px; font-size: 13px; }
   .filters .edit-toggle { margin-left: 0; }
   .add-line { padding-left: 90px; }
@@ -403,6 +403,12 @@ body.editing .add-line { display: flex; align-items: center; min-height: 44px; }
   :root { --shell: calc(100% - 32px); --radius: 22px; }
   .hero { padding-top: calc(var(--nav-h) + 40px); padding-bottom: 64px; }
   .brand .bn { display: none; }
+  .topbar-inner { gap: 12px; }
+  .brand { flex: none; }
+  .nav { gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { padding: 7px 10px; font-size: 13px; white-space: nowrap; }
+  .nav a.cta { display: none; }
   .slot { grid-template-columns: 58px 24px 1fr; }
   .slot-time { padding-top: 16px; }
   .slot-time b { font-size: 15px; }

@@ -30,7 +30,6 @@ export default function Home() {
           <div className="shell hero-grid">
             <div>
               <div className="hero-kicker reveal">
-                <img src="/images/inter-logo.svg" alt="" />
                 Cultura &nbsp;·&nbsp; Inovação &nbsp;·&nbsp; Futuro
               </div>
               <div className="hero-lock reveal" style={d(".08s")}>

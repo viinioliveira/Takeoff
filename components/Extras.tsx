@@ -31,7 +31,7 @@ export function KahootSection() {
         <div className="kahoot-card reveal">
           <div className="kahoot-copy">
             <div className="eyebrow">Kahoot</div>
-            <h2 className="h-lg">Jogue com a gente <b>ao vivo</b></h2>
+            <h2 className="h-lg">Jogue com <b>a gente</b></h2>
             <p className="lead">
               Separe o celular: são {KAHOOT_TIMES.length} rodadas de perguntas durante o evento. O link para entrar no jogo aparece aqui.
             </p>

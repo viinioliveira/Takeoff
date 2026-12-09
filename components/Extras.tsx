@@ -94,18 +94,18 @@ export function PhotosSection() {
         </header>
 
         {album && (
-          <div className="album reveal" style={d(".25s")}>
-            <div className="album-frame">
-              <iframe
-                src={album}
-                title="Galeria de fotos do Take off CX"
-                loading="lazy"
-                allow="fullscreen"
-                allowFullScreen
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
-            <SoonButton href={album} label="Abrir galeria em tela cheia" />
+          <div className="photo-grid reveal" style={d(".25s")}>
+            {TILES.map((t, i) => (
+              <div key={i} className={"photo-tile " + t.cls} aria-hidden="true">
+                <Shape name={t.name} fill={t.fill} />
+              </div>
+            ))}
+            <a className="photo-soon album-link" href={album} target="_blank" rel="noopener noreferrer">
+              <span className="soon-chip">
+                Ver galeria de fotos
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg>
+              </span>
+            </a>
           </div>
         )}
 

@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useEventClock } from "./EventClock";
-import { SESSIONS, pad } from "@/lib/program";
+import { SESSIONS } from "@/lib/program";
 
 /** Cartão flutuante "Ao vivo agora" */
 export function NowWidget() {
@@ -41,31 +41,5 @@ export function NowWidget() {
       <div className="s" id="nowS">{s}</div>
       <div className="bar"><i id="nowBar" style={{ width: w }}></i></div>
     </aside>
-  );
-}
-
-/** Cronômetro em tela cheia durante o coffee break */
-export function CoffeeClock() {
-  const { phase, mins, live } = useEventClock();
-  const [closed, setClosed] = useState(false);
-  const inPause = phase === "day" && live >= 0 && SESSIONS[live].type === "pausa";
-
-  /* reabre no próximo intervalo */
-  useEffect(() => { if (!inPause) setClosed(false); }, [inPause]);
-
-  let txt = "20:00";
-  if (inPause) {
-    const leftSec = Math.max(0, Math.ceil((SESSIONS[live].end - mins) * 60));
-    txt = pad(Math.floor(leftSec / 60)) + ":" + pad(leftSec % 60);
-  }
-  return (
-    <div className={"coffee-clock" + (inPause && !closed ? " on" : "")} id="coffeeClock">
-      <button className="x" id="coffeeClose" type="button" aria-label="Fechar cronômetro" onClick={() => setClosed(true)}>×</button>
-      <div className="box">
-        <div className="k">Coffee break</div>
-        <div className="t" id="coffeeT">{txt}</div>
-        <div className="s">Volta ao palco no fim da contagem</div>
-      </div>
-    </div>
   );
 }

@@ -384,13 +384,6 @@ body.editing .add-line { display: flex; align-items: center; min-height: 44px; }
 .now .x { position: absolute; right: 12px; top: 12px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: var(--dim); }
 .now .x:hover { background: rgba(26,20,17,.06); color: var(--text); }
 
-.coffee-clock { position: fixed; inset: 0; z-index: 75; display: none; place-items: center; background: rgba(26,20,17,.55); backdrop-filter: blur(10px); }
-.coffee-clock.on { display: grid; }
-.coffee-clock .box { width: min(560px, calc(100% - 40px)); padding: 40px 36px 32px; border-radius: 32px; background: #fff; text-align: center; box-shadow: 0 30px 80px rgba(26,20,17,.28); }
-.coffee-clock .k { font-size: 13px; letter-spacing: .28em; text-transform: uppercase; color: var(--orange-t); }
-.coffee-clock .t { margin-top: 12px; font-weight: 200; font-size: clamp(72px, 12vw, 120px); letter-spacing: -.05em; line-height: 1; color: var(--text); font-variant-numeric: tabular-nums; }
-.coffee-clock .s { margin-top: 10px; font-weight: 300; font-size: 16px; color: var(--muted); }
-.coffee-clock .x { position: absolute; right: 24px; top: 24px; width: 36px; height: 36px; border-radius: 50%; color: #fff; }
 
 /* entrada animada */
 .reveal { opacity: 1; transform: none; }

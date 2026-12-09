@@ -3,7 +3,7 @@ import Topbar from "@/components/Topbar";
 import HeroGlobe from "@/components/HeroGlobe";
 import Countdown from "@/components/Countdown";
 import Agenda, { StatusChip } from "@/components/Agenda";
-import { CoffeeClock, NowWidget } from "@/components/LiveWidgets";
+import { NowWidget } from "@/components/LiveWidgets";
 import { EventClockProvider } from "@/components/EventClock";
 import { KahootSection, PhotosSection } from "@/components/Extras";
 
@@ -128,7 +128,6 @@ export default function Home() {
         </a>
       </footer>
       <NowWidget />
-      <CoffeeClock />
     </EventClockProvider>
   );
 }

@@ -1,4 +1,7 @@
 import type { CSSProperties } from "react";
+import fs from "node:fs";
+import path from "node:path";
+import PhotoGallery, { type Photo } from "./PhotoGallery";
 import Shape from "./Shape";
 import { LINKS, SESSIONS } from "@/lib/program";
 import type { Fill } from "@/lib/program";
@@ -56,7 +59,25 @@ const TILES: { name: string; fill: Fill; cls: string }[] = [
   { name: "pic-coracao", fill: "brown", cls: "" }
 ];
 
+const PHOTO_DIR = path.join(process.cwd(), "public", "images", "fotos");
+
+/* lê as fotos de public/images/fotos (em ordem alfabética) na hora do build */
+function loadPhotos(): Photo[] {
+  try {
+    return fs
+      .readdirSync(PHOTO_DIR)
+      .filter((f) => /\.(jpe?g|png|webp|avif)$/i.test(f))
+      .sort((a, b) => a.localeCompare(b, "pt-BR", { numeric: true }))
+      .map((f, i) => ({ src: `/images/fotos/${encodeURIComponent(f)}`, alt: `Take off CX — foto ${i + 1}` }));
+  } catch {
+    return [];
+  }
+}
+
 export function PhotosSection() {
+  const photos = loadPhotos();
+  const album = LINKS.fotos;
+
   return (
     <section className="photos" id="fotos">
       <div className="shell">
@@ -65,20 +86,47 @@ export function PhotosSection() {
             <div className="eyebrow reveal">Fotos</div>
             <h2 className="h-lg reveal" style={d(".1s")}>Os melhores <b>momentos</b></h2>
           </div>
-          <p className="lead reveal" style={d(".2s")}>As fotos do Take off CX chegam aqui logo depois do evento.</p>
+          <p className="lead reveal" style={d(".2s")}>
+            {album || photos.length
+              ? "Reviva o Take off CX: navegue pela galeria oficial do evento."
+              : "As fotos do Take off CX chegam aqui logo depois do evento."}
+          </p>
         </header>
-        <div className="photo-grid reveal" style={d(".25s")}>
-          {TILES.map((t, i) => (
-            <div key={i} className={"photo-tile " + t.cls} aria-hidden="true">
-              <Shape name={t.name} fill={t.fill} />
+
+        {album && (
+          <div className="album reveal" style={d(".25s")}>
+            <div className="album-frame">
+              <iframe
+                src={album}
+                title="Galeria de fotos do Take off CX"
+                loading="lazy"
+                allow="fullscreen"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+              />
             </div>
-          ))}
-          <div className="photo-soon">
-            {LINKS.fotos
-              ? <SoonButton href={LINKS.fotos} label="Ver álbum" />
-              : <span className="soon-chip"><i></i>Em breve</span>}
+            <SoonButton href={album} label="Abrir galeria em tela cheia" />
           </div>
-        </div>
+        )}
+
+        {photos.length > 0 && (
+          <div className="reveal" style={d(".3s")}>
+            <PhotoGallery photos={photos} />
+          </div>
+        )}
+
+        {!album && !photos.length && (
+          <div className="photo-grid reveal" style={d(".25s")}>
+            {TILES.map((t, i) => (
+              <div key={i} className={"photo-tile " + t.cls} aria-hidden="true">
+                <Shape name={t.name} fill={t.fill} />
+              </div>
+            ))}
+            <div className="photo-soon">
+              <span className="soon-chip"><i></i>Em breve</span>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -133,5 +133,5 @@ export function eventDateAt(h: number, m: number) {
    Quando tiver, cole a URL aqui e o botão passa a funcionar. */
 export const LINKS = {
   kahoot: "",
-  fotos: ""
+  fotos: "https://semcena.com.br/cliente/#/e/MHwgtwBkcjxW"
 };
